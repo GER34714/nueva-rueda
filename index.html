@@ -1,222 +1,372 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FORTUNA PLAY™</title>
-  
-  <!-- Open Graph (pendiente imagen) -->
-  <meta property="og:title" content="FORTUNA PLAY™ - Gira la ruleta y gana premios">
-  <meta property="og:description" content="¡Girá la ruleta y ganá premios increíbles! Recordá sacarle captura a esta pantalla.">
-  <meta property="og:image" content="URL_PENDIENTE">
-  
-  <style>
-    /* Reset básico */
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORTUNA PLAY™</title>
 
-    body {
-      background: url('https://iili.io/KCevd9n.webp') no-repeat center center fixed;
-      background-size: cover;
-      color: #00ffff; /* cian para textos legales */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 100vh;
-    }
+<!-- Open Graph meta tags -->
+<meta property="og:title" content="FORTUNA PLAY™ - Gira la ruleta y gana premios">
+<meta property="og:description" content="Gira la ruleta de FORTUNA PLAY™ cada 24 hs y gana premios increíbles. Invita a tus amigos y multiplica la diversión.">
+<meta property="og:image" content="https://iili.io/KfQm7dF.md.jpg">
+<meta property="og:url" content="https://tudominio.com/ruleta.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FORTUNA PLAY™">
 
-    /* Logo inicio */
-    .logo-inicio {
-      font-size: 3rem;
-      font-weight: bold;
-      color: #fff;
-      margin-top: 20px;
-      text-align: center;
-      animation: neonPulse 2s infinite alternate;
-    }
+<style>
+body {
+    margin: 0;
+    font-family: Arial Black, sans-serif;
+    text-align: center;
+    color: #fff;
+    background: url('https://iili.io/KfreSig.md.webp') no-repeat center center fixed;
+    background-size: cover;
+}
 
-    @keyframes neonPulse {
-      0% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
-      50% { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff; }
-      100% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
-    }
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 5px 0;
+    width: 100%;
+}
 
-    /* Texto bajo logo */
-    .texto-inicio {
-      font-size: 1.5rem;
-      color: #fff;
-      margin: 10px 0 30px 0;
-      text-align: center;
-    }
+#logoTop {
+    max-width: 45%;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 5px auto;
+    filter: drop-shadow(0 0 10px #0ff);
+    animation: neonLogo 2s infinite alternate;
+}
 
-    .ruleta-container {
-      position: relative;
-      width: 400px;
-      height: 400px;
-      margin-bottom: 20px;
-    }
+@keyframes neonLogo {
+    0% { filter: drop-shadow(0 0 10px #0ff); }
+    25% { filter: drop-shadow(0 0 15px #f0f); }
+    50% { filter: drop-shadow(0 0 10px #ff0); }
+    75% { filter: drop-shadow(0 0 15px #0f0); }
+    100% { filter: drop-shadow(0 0 10px #0ff); }
+}
 
-    .ruleta-container img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1);
-    }
+#finalImage {
+    max-width: 90%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 0 10px #ff0) drop-shadow(0 0 20px #ff0);
+}
 
-    .boton-girar {
-      margin: 20px;
-      padding: 15px 30px;
-      font-size: 1.2rem;
-      background: linear-gradient(90deg, #ff00ff, #00ffff);
-      border: none;
-      border-radius: 10px;
-      color: #fff;
-      cursor: pointer;
-      animation: neonPulse 2s infinite alternate;
-    }
+#subtitle {
+    font-size: 1.5rem;
+    margin: 2px 0 5px 0;
+    color: #FFA500;
+    font-weight: bold;
+}
 
-    /* Popup */
-    .popup {
-      display: none;
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.9);
-      padding: 30px;
-      border-radius: 15px;
-      text-align: center;
-      z-index: 1000;
-      color: #fff;
-    }
+#wheelContainer {
+    position: relative;
+    width: 60vw;
+    max-width: 250px;
+    margin: 0 auto 5px auto;
+}
 
-    .popup button {
-      margin-top: 20px;
-      padding: 10px 20px;
-      font-size: 1rem;
-      background: linear-gradient(90deg, #ff00ff, #00ffff);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      color: #fff;
-    }
+#wheelCanvas {
+    width: 100%;
+    height: auto;
+}
 
-    /* Logo final */
-    .logo-final {
-      font-size: 2rem;
-      font-weight: bold;
-      text-align: center;
-      margin: 30px 0;
-      animation: neonPulse 2s infinite alternate;
-    }
+#arrow {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 30px;
+    background: #fff;
+    border-radius: 2px;
+    z-index: 10;
+}
 
-    /* Legales */
-    .legales {
-      max-width: 800px;
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 0.9rem;
-    }
-  </style>
+button {
+    margin: 5px 0;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#spinButton {
+    background: #ff0;
+    color: #4b0082;
+}
+
+#winnerPopup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: rgba(0,0,0,0.95);
+    padding: 20px 25px;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 1.4rem;
+    text-align: center;
+    z-index: 1000;
+    transition: transform .5s;
+}
+
+#winnerPopup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+#winnerButton {
+    margin-top: 10px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    background: #25D366;
+    color: #fff;
+    cursor: pointer;
+    border: none;
+}
+
+#winnerButton:hover {
+    transform: scale(1.08);
+}
+
+#legal, #rights {
+    font-size: 0.9rem;
+    margin: 2px 0;
+    color: #0ff;
+}
+
+#dailyCounter {
+    margin-top: 3px;
+    font-size: 0.95rem;
+    color: #0f0;
+}
+
+canvas#confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+}
+</style>
 </head>
 <body>
 
-  <!-- Logo inicio -->
-  <div class="logo-inicio">FORTUNA PLAY™</div>
-  <div class="texto-inicio">RECORDÁ SACARLE CAPTURA A ESTA PANTALLA</div>
+<div class="logo-container">
+    <img id="logoTop" src="https://iili.io/KfLSxhG.md.webp" alt="Logo FORTUNA PLAY">
+</div>
 
-  <!-- Ruleta -->
-  <div class="ruleta-container">
-    <img id="ruleta" src="https://iili.io/KCkHl0N.png" alt="Rueda de premios">
-  </div>
+<div id="subtitle">RECORDÁ SACARLE CAPTURA A ESTA PANTALLA</div>
 
-  <!-- Botón girar -->
-  <button class="boton-girar" onclick="girarRuleta()">GIRAR</button>
+<div id="wheelContainer">
+    <canvas id="wheelCanvas" width="250" height="250"></canvas>
+    <div id="arrow"></div>
+</div>
 
-  <!-- Popup -->
-  <div class="popup" id="popup">
-    <div id="mensaje-popup"></div>
-    <button id="boton-premio">SOLICITAR PREMIO</button>
-  </div>
+<button id="spinButton">GIRAR</button>
+<div id="dailyCounter"></div>
 
-  <!-- Logo final -->
-  <div class="logo-final">FORTUNA PLAY™</div>
+<div id="winnerPopup">
+    <canvas id="confetti"></canvas>
+    <div id="winnerMessage"></div>
+    <button id="winnerButton">Solicitar premio</button>
+</div>
 
-  <!-- Legales -->
-  <div class="legales">
-    No se permiten menores de 18 años. El jugar compulsivamente es perjudicial para la salud. 
-    Por favor juegue responsablemente respetando los límites y las reglas de cada cajero.
-  </div>
+<div class="logo-container">
+    <img id="finalImage" src="https://iili.io/KK0OCrl.md.png" alt="Imagen final">
+</div>
 
-  <script>
-    // Premios
-    const premios = [
-      "10% extra (con carga min)",
-      "15% extra (con carga min)",
-      "20% extra (con carga min)",
-      "30% extra (en su 2da carga)",
-      "1000 fichas (sin carga,no ret.)",
-      "500 fichas (sin carga,no ret.)",
-      "300 fichas (sin carga,no ret.)",
-      "700 fichas (sin carga,no ret.)"
-    ];
+<div id="legal">No se permiten menores de 18 años. El jugar compulsivamente es perjudicial para la salud. Por favor juegue responsablemente respetando los límites y las reglas de cada cajero.</div>
+<div id="rights">Todos los derechos reservados FORTUNA PLAY™</div>
 
-    // Cajeros
-    const cajeros = [
-      {nombre:'Lucas',num:'5491171334027'},
-      {nombre:'Cami',num:'5491156349123'},
-      {nombre:'Joaki',num:'5491123365501'},
-      {nombre:'Facu',num:'5491125127839'}
-    ];
+<script>
+// --- Configuración de premios y cajeros ---
+const prizes = [
+    "10% extra (con carga min)",
+    "15% extra (con carga min)",
+    "20% extra (con carga min)",
+    "30% extra (en su 2da carga)",
+    "1000 fichas (sin carga,no ret.)",
+    "500 fichas (sin carga,no ret.)",
+    "300 fichas (sin carga ,no ret.)",
+    "700 fichas (sin carga,no ret.)"
+];
 
-    // Rotación controlada de cajeros
-    let cajerosDisponibles = [...cajeros];
-    let ultimoCajero = null;
+const cashiers = [
+    {nombre:'Lucas',num:'5491171334027'},
+    {nombre:'Cami',num:'5491156349123'},
+    {nombre:'Joaki',num:'5491123365501'},
+    {nombre:'Facu',num:'5491125127839'}
+];
 
-    function asignarCajero() {
-      if (cajerosDisponibles.length === 0) {
-        cajerosDisponibles = [...cajeros];
-      }
+// --- Variables de control ---
+let userData = JSON.parse(localStorage.getItem('userData')) || {lastSpin:0, assignedCashier:null};
+let usedCashiers = JSON.parse(localStorage.getItem('usedCashiers')) || [];
+let angle = 0;
 
-      // Evitar repetir el último cajero
-      let index = Math.floor(Math.random() * cajerosDisponibles.length);
-      let cajero = cajerosDisponibles[index];
+// Canvas y elementos
+const canvas = document.getElementById('wheelCanvas');
+const ctx = canvas.getContext('2d');
+const wheelRadius = canvas.width/2;
+const spinBtn = document.getElementById('spinButton');
+const popup = document.getElementById('winnerPopup');
+const winnerMsg = document.getElementById('winnerMessage');
+const winnerBtn = document.getElementById('winnerButton');
+const dailyCounter = document.getElementById('dailyCounter');
+const confCanvas = document.getElementById('confetti');
+const confCtx = confCanvas.getContext('2d');
+confCanvas.width = popup.offsetWidth;
+confCanvas.height = popup.offsetHeight;
 
-      if (cajero === ultimoCajero && cajerosDisponibles.length > 1) {
-        index = (index + 1) % cajerosDisponibles.length;
-        cajero = cajerosDisponibles[index];
-      }
+// --- Funciones utilitarias ---
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}}
 
-      ultimoCajero = cajero;
-      cajerosDisponibles.splice(index, 1);
-      return cajero;
+// --- Dibujar ruleta ---
+const colors = ["#ff0000","#ff9900","#ffff00","#00ff00","#00ffff","#0000ff","#ff00ff"];
+function drawWheel(){
+    const num = prizes.length;
+    const arc = 2*Math.PI/num;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<num;i++){
+        const start = i*arc,end=start+arc;
+        ctx.beginPath();
+        ctx.moveTo(wheelRadius,wheelRadius);
+        ctx.arc(wheelRadius,wheelRadius,wheelRadius,start+angle,end+angle);
+        ctx.fillStyle=colors[i%colors.length];
+        ctx.fill();
+        ctx.strokeStyle='#fff';
+        ctx.lineWidth=2;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(wheelRadius,wheelRadius);
+        ctx.rotate(start+arc/2+angle);
+        ctx.fillStyle='#000';
+        ctx.font='bold 16px Arial';
+        ctx.textAlign='center';
+        ctx.fillText(prizes[i], wheelRadius/2, 10);
+        ctx.restore();
     }
+}
+drawWheel();
 
-    // Función girar ruleta
-    function girarRuleta() {
-      const ruleta = document.getElementById('ruleta');
-      const premio = premios[Math.floor(Math.random() * premios.length)];
-      const cajeroAsignado = asignarCajero();
-
-      // Girar la ruleta (animación simple)
-      const grados = Math.floor(Math.random() * 360) + 720; // 2 vueltas + aleatorio
-      ruleta.style.transform = `rotate(${grados}deg)`;
-
-      setTimeout(() => {
-        // Mostrar popup con el premio
-        const popup = document.getElementById('popup');
-        const mensaje = document.getElementById('mensaje-popup');
-        mensaje.innerHTML = `
-          FELICIDADES 🎉 ganaste ${premio} <br><br>
-          Para reclamarlo, SACALE CAPTURA A ESTA PANTALLA y serás redirigido con el cajero asignado: <b>${cajeroAsignado.nombre}</b>
-        `;
-        document.getElementById('boton-premio').onclick = () => {
-          window.open(`https://wa.me/${cajeroAsignado.num}?text=Hola%20${encodeURIComponent(cajeroAsignado.nombre)}%2C%20gane%20${encodeURIComponent(premio)}%20y%20quisiera%20solicitarlo%2C%20muchas%20gracias.`, '_blank');
-        };
-        popup.style.display = 'block';
-      }, 5000); // esperar a que termine animación de 5s
+// --- Confetti ---
+let confettiParticles=[];
+function launchConfetti(){
+    confettiParticles=[];
+    for(let i=0;i<100;i++){
+        confettiParticles.push({x:Math.random()*confCanvas.width,y:Math.random()*confCanvas.height-50,r:Math.random()*6+2,dx:(Math.random()-0.5)*4,dy:Math.random()*4+1,color:`hsl(${Math.random()*360},100%,50%)`});
     }
-  </script>
+    animateConfetti();
+}
+function animateConfetti(){
+    confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+    confettiParticles.forEach(p=>{p.x+=p.dx;p.y+=p.dy;if(p.y>confCanvas.height)p.y=0;confCtx.beginPath();confCtx.arc(p.x,p.y,p.r,0,Math.PI*2);confCtx.fillStyle=p.color;confCtx.fill();});
+    if(confettiParticles.length>0){requestAnimationFrame(animateConfetti);confettiParticles=confettiParticles.filter(p=>p.y<confCanvas.height);}
+}
 
+// --- Asignación de cajeros rotativa ---
+function getNextCashier(){
+    const remaining = cashiers.filter(c=>!usedCashiers.includes(c.nombre));
+    if(remaining.length===0){
+        usedCashiers=[];
+        shuffle(cashiers);
+        return getNextCashier();
+    }
+    const chosen = remaining[Math.floor(Math.random()*remaining.length)];
+    usedCashiers.push(chosen.nombre);
+    localStorage.setItem('usedCashiers', JSON.stringify(usedCashiers));
+    return chosen;
+}
+
+// --- Control de 24hs ---
+function canSpin(){
+    const now = Date.now();
+    return (!userData.lastSpin || (now - userData.lastSpin)>=24*60*60*1000);
+}
+
+function timeLeft(){
+    const remaining = 24*60*60*1000 - (Date.now()-userData.lastSpin);
+    const h = Math.floor(remaining/3600000);
+    const m = Math.floor((remaining%3600000)/60000);
+    const s = Math.floor((remaining%60000)/1000);
+    return `${h}h ${m}m ${s}s`;
+}
+
+// --- Mostrar popup ---
+function showPopup(prize, cashier){
+    winnerMsg.innerHTML=`FELICIDADES 🎉 ganaste ${prize}<br>Para reclamarlo, SACALE CAPTURA A ESTA PANTALLA y serás redirigido con el cajero asignado: <b>${cashier.nombre}</b>`;
+    popup.classList.add('show');
+    launchConfetti();
+    winnerBtn.onclick=()=>{ 
+        const now = new Date().toLocaleString();
+        const msg = encodeURIComponent(`Hola ${cashier.nombre}, gane "${prize}" el ${now} y quisiera solicitarlo, muchas gracias.`);
+        window.open(`https://wa.me/${cashier.num}?text=${msg}`, '_blank');
+        popup.classList.remove('show');
+        spinBtn.disabled=false;
+    };
+}
+
+// --- Girar ruleta ---
+function spinWheel(){
+    if(!canSpin()){
+        spinBtn.disabled=true;
+        winnerMsg.textContent=`Ya giraste hoy. Próximo giro en ${timeLeft()}`;
+        popup.classList.add('show');
+        return;
+    }
+    spinBtn.disabled=true;
+    const assignedCashier = userData.assignedCashier || getNextCashier();
+    const spinAngle = Math.random()*Math.PI*4 + Math.PI*4;
+    const duration = 3000;
+    const start = performance.now();
+    const startAngle = angle;
+    function animate(time){
+        let elapsed = time-start;
+        if(elapsed>duration) elapsed=duration;
+        const progress=elapsed/duration;
+        angle=startAngle + spinAngle*easeOutCubic(progress);
+        drawWheel();
+        if(elapsed<duration) requestAnimationFrame(animate);
+        else finishSpin();
+    }
+    requestAnimationFrame(animate);
+
+    function finishSpin(){
+        const num = prizes.length;
+        const sector = Math.floor((angle%(2*Math.PI))/(2*Math.PI/num));
+        const prize = prizes[(num-sector+num)%num];
+
+        showPopup(prize, assignedCashier);
+        userData.lastSpin = Date.now();
+        userData.assignedCashier = assignedCashier;
+        localStorage.setItem('userData', JSON.stringify(userData));
+    }
+}
+
+function easeOutCubic(t){ return 1-Math.pow(1-t,3); }
+
+// --- Contador diario ---
+function updateDailyCounter(){ 
+    dailyCounter.textContent = `Hoy ya giraron ${Math.floor(Math.random()*500+100)} personas.`; 
+}
+updateDailyCounter();
+setInterval(updateDailyCounter,60000);
+
+// --- Inicializar ---
+spinBtn.addEventListener('click', spinWheel);
+window.onload=()=>{
+    if(!canSpin()) spinBtn.disabled=true;
+}
+</script>
 </body>
 </html>
