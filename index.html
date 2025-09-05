@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORTUNA PLAY™</title>
+  
+  <!-- Open Graph (pendiente imagen) -->
+  <meta property="og:title" content="FORTUNA PLAY™ - Gira la ruleta y gana premios">
+  <meta property="og:description" content="¡Girá la ruleta y ganá premios increíbles! Recordá sacarle captura a esta pantalla.">
+  <meta property="og:image" content="URL_PENDIENTE">
+  
+  <style>
+    /* Reset básico */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      background: url('https://iili.io/KCevd9n.webp') no-repeat center center fixed;
+      background-size: cover;
+      color: #00ffff; /* cian para textos legales */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Logo inicio */
+    .logo-inicio {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #fff;
+      margin-top: 20px;
+      text-align: center;
+      animation: neonPulse 2s infinite alternate;
+    }
+
+    @keyframes neonPulse {
+      0% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+      50% { text-shadow: 0 0 20px #00ffff, 0 0 30px #00ffff, 0 0 40px #00ffff; }
+      100% { text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; }
+    }
+
+    /* Texto bajo logo */
+    .texto-inicio {
+      font-size: 1.5rem;
+      color: #fff;
+      margin: 10px 0 30px 0;
+      text-align: center;
+    }
+
+    .ruleta-container {
+      position: relative;
+      width: 400px;
+      height: 400px;
+      margin-bottom: 20px;
+    }
+
+    .ruleta-container img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .boton-girar {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+      animation: neonPulse 2s infinite alternate;
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.9);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      z-index: 1000;
+      color: #fff;
+    }
+
+    .popup button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    /* Logo final */
+    .logo-final {
+      font-size: 2rem;
+      font-weight: bold;
+      text-align: center;
+      margin: 30px 0;
+      animation: neonPulse 2s infinite alternate;
+    }
+
+    /* Legales */
+    .legales {
+      max-width: 800px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Logo inicio -->
+  <div class="logo-inicio">FORTUNA PLAY™</div>
+  <div class="texto-inicio">RECORDÁ SACARLE CAPTURA A ESTA PANTALLA</div>
+
+  <!-- Ruleta -->
+  <div class="ruleta-container">
+    <img id="ruleta" src="https://iili.io/KCkHl0N.png" alt="Rueda de premios">
+  </div>
+
+  <!-- Botón girar -->
+  <button class="boton-girar" onclick="girarRuleta()">GIRAR</button>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div id="mensaje-popup"></div>
+    <button id="boton-premio">SOLICITAR PREMIO</button>
+  </div>
+
+  <!-- Logo final -->
+  <div class="logo-final">FORTUNA PLAY™</div>
+
+  <!-- Legales -->
+  <div class="legales">
+    No se permiten menores de 18 años. El jugar compulsivamente es perjudicial para la salud. 
+    Por favor juegue responsablemente respetando los límites y las reglas de cada cajero.
+  </div>
+
+  <script>
+    // Premios
+    const premios = [
+      "10% extra (con carga min)",
+      "15% extra (con carga min)",
+      "20% extra (con carga min)",
+      "30% extra (en su 2da carga)",
+      "1000 fichas (sin carga,no ret.)",
+      "500 fichas (sin carga,no ret.)",
+      "300 fichas (sin carga,no ret.)",
+      "700 fichas (sin carga,no ret.)"
+    ];
+
+    // Cajeros
+    const cajeros = [
+      {nombre:'Lucas',num:'5491171334027'},
+      {nombre:'Cami',num:'5491156349123'},
+      {nombre:'Joaki',num:'5491123365501'},
+      {nombre:'Facu',num:'5491125127839'}
+    ];
+
+    // Rotación controlada de cajeros
+    let cajerosDisponibles = [...cajeros];
+    let ultimoCajero = null;
+
+    function asignarCajero() {
+      if (cajerosDisponibles.length === 0) {
+        cajerosDisponibles = [...cajeros];
+      }
+
+      // Evitar repetir el último cajero
+      let index = Math.floor(Math.random() * cajerosDisponibles.length);
+      let cajero = cajerosDisponibles[index];
+
+      if (cajero === ultimoCajero && cajerosDisponibles.length > 1) {
+        index = (index + 1) % cajerosDisponibles.length;
+        cajero = cajerosDisponibles[index];
+      }
+
+      ultimoCajero = cajero;
+      cajerosDisponibles.splice(index, 1);
+      return cajero;
+    }
+
+    // Función girar ruleta
+    function girarRuleta() {
+      const ruleta = document.getElementById('ruleta');
+      const premio = premios[Math.floor(Math.random() * premios.length)];
+      const cajeroAsignado = asignarCajero();
+
+      // Girar la ruleta (animación simple)
+      const grados = Math.floor(Math.random() * 360) + 720; // 2 vueltas + aleatorio
+      ruleta.style.transform = `rotate(${grados}deg)`;
+
+      setTimeout(() => {
+        // Mostrar popup con el premio
+        const popup = document.getElementById('popup');
+        const mensaje = document.getElementById('mensaje-popup');
+        mensaje.innerHTML = `
+          FELICIDADES 🎉 ganaste ${premio} <br><br>
+          Para reclamarlo, SACALE CAPTURA A ESTA PANTALLA y serás redirigido con el cajero asignado: <b>${cajeroAsignado.nombre}</b>
+        `;
+        document.getElementById('boton-premio').onclick = () => {
+          window.open(`https://wa.me/${cajeroAsignado.num}?text=Hola%20${encodeURIComponent(cajeroAsignado.nombre)}%2C%20gane%20${encodeURIComponent(premio)}%20y%20quisiera%20solicitarlo%2C%20muchas%20gracias.`, '_blank');
+        };
+        popup.style.display = 'block';
+      }, 5000); // esperar a que termine animación de 5s
+    }
+  </script>
+
+</body>
+</html>
